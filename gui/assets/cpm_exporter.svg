@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="cubeTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+    <linearGradient id="cubeLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="cubeRight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E40AF"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <linearGradient id="badgeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fundo arredondado -->
+  <rect x="12" y="12" width="232" height="232" rx="48" fill="url(#bgGrad)" stroke="#334155" stroke-width="4"/>
+
+  <!-- Cubo isométrico estilizado (modelo Blockbench/CPM) -->
+  <!-- Topo -->
+  <polygon points="128,48 194,84 128,120 62,84" fill="url(#cubeTop)" stroke="#93C5FD" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Face esquerda -->
+  <polygon points="62,84 128,120 128,194 62,158" fill="url(#cubeLeft)" stroke="#60A5FA" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Face direita -->
+  <polygon points="128,120 194,84 194,158 128,194" fill="url(#cubeRight)" stroke="#3B82F6" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Linhas sutis de bone/grade no cubo -->
+  <line x1="95" y1="66" x2="161" y2="102" stroke="#DBEAFE" stroke-opacity="0.35" stroke-width="2"/>
+  <line x1="161" y1="66" x2="95" y2="102" stroke="#DBEAFE" stroke-opacity="0.35" stroke-width="2"/>
+
+  <!-- Badge circular de exportação -->
+  <circle cx="182" cy="182" r="42" fill="url(#badgeGrad)" stroke="#0F172A" stroke-width="6"/>
+  <!-- Seta de exportação -->
+  <path d="M164 182 H195 M184 169 L198 182 L184 195" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
