@@ -5,6 +5,11 @@ All notable changes to **bbmodel-to-cpmproject** will be documented in this file
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- Fixed `DIRECT_PARTS.elytra_right.rot` Z-axis sign in `src/cpm_constants.js` (`+15°` instead of `-15°`, matching `DirectParts.java`) so unrotated `elytra_right` groups export with `rotation.z = 0` instead of `30`, with a regression test verified against the official CPM plugin.
+
 ## [1.0.0] - 2026-12-20
 
 ### Added

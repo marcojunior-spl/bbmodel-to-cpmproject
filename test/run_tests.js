@@ -199,8 +199,52 @@ async function runTests() {
   assert(diskEntries.has('skin.png'), 'Deve carregar textura externa via relative_path');
   ok('modelo_disco.bbmodel carregou textura externa em disco com sucesso');
 
+  // Regressão Elytra (elytra_left e elytra_right devem resultar em rotation {x:0, y:0, z:0})
+  const elytraBbPath = path.join(OUT_DIR, 'elytra_test.bbmodel');
+  const elytraOut = path.join(OUT_DIR, 'elytra_test.cpmproject');
+  const elytraModel = {
+    meta: { format_version: '5.0', model_format: 'cpm', box_uv: true },
+    name: 'elytra_test',
+    resolution: { width: 64, height: 64 },
+    elements: [],
+    groups: [
+      { uuid: 'e-left', name: 'elytra_left', origin: [-5, 24, 2], rotation: [-15, 0, -15], export: true },
+      { uuid: 'e-right', name: 'elytra_right', origin: [5, 24, 2], rotation: [-15, 0, 15], export: true },
+    ],
+    outliner: [
+      { uuid: 'e-left', isOpen: true, children: [] },
+      { uuid: 'e-right', isOpen: true, children: [] },
+    ],
+    textures: [
+      {
+        uuid: 'tex-skin',
+        id: '0',
+        name: 'skin',
+        uv_width: 64,
+        uv_height: 64,
+        source: 'data:image/png;base64,' + createSolidPng(64, 64, 40, 120, 200, 255).toString('base64'),
+      },
+    ],
+    animations: [],
+  };
+  fs.writeFileSync(elytraBbPath, JSON.stringify(elytraModel));
+  await runExport({ input: elytraBbPath, output: elytraOut, verbose: false, validate: false });
+  const elytraEntries = readZipEntries(fs.readFileSync(elytraOut));
+  const elytraCfg = JSON.parse(elytraEntries.get('config.json').buffer.toString('utf8'));
+  const elLeft = elytraCfg.elements.find((e) => e.id === 'elytra_left');
+  const elRight = elytraCfg.elements.find((e) => e.id === 'elytra_right');
+  assert.deepStrictEqual(elLeft.pos, { x: 0, y: 0, z: 0 });
+  assert.deepStrictEqual(elLeft.rotation, { x: 0, y: 0, z: 0 });
+  assert.deepStrictEqual(elRight.pos, { x: 0, y: 0, z: 0 });
+  assert.deepStrictEqual(elRight.rotation, { x: 0, y: 0, z: 0 });
+  ok('elytra_left e elytra_right exportam com pos e rotation zerados');
+
   console.log('\n=== 2. Comparação Direta com o Plugin Oficial (cpm_plugin.js) ===');
   if (fs.existsSync(OFFICIAL_PLUGIN_CACHE)) {
+    const offElytra = await exportWithOfficialPlugin(OFFICIAL_PLUGIN_CACHE, elytraBbPath);
+    const diffsElytra = compareCpmExports(elytraEntries, offElytra, 'elytra_test');
+    assert.strictEqual(diffsElytra.length, 0, `Diferenças em elytra_test:\n${diffsElytra.join('\n')}`);
+    ok('elytra_test: saída 100% equivalente ao plugin oficial cpm_plugin.js');
     const offSmall = await exportWithOfficialPlugin(OFFICIAL_PLUGIN_CACHE, path.join(FIXTURES_DIR, 'modelo_pequeno.bbmodel'));
     const diffsSmall = compareCpmExports(smallEntries, offSmall, 'modelo_pequeno');
     if (diffsSmall.length === 0) {

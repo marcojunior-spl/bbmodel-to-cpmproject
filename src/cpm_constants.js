@@ -108,7 +108,7 @@ const DIRECT_PARTS = {
   },
   elytra_right: {
     pos: [-5, 0, 2],
-    rot: [0.2617994 * (180 / Math.PI), 0, -0.2617994 * (180 / Math.PI)],
+    rot: [0.2617994 * (180 / Math.PI), 0, 0.2617994 * (180 / Math.PI)],
   },
 };
 
