@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Installer>
+    <Name>CPM Exporter</Name>
+    <Version>1.0.0</Version>
+    <Title>CPM Exporter — Exportador .bbmodel para .cpmproject</Title>
+    <Publisher>bbmodel-to-cpmproject</Publisher>
+    <ProductUrl>https://github.com/tom5454/CustomPlayerModels</ProductUrl>
+    <StartMenuDir>CPM Exporter</StartMenuDir>
+    <TargetDir>@HomeDir@/Applications/CPMExporter</TargetDir>
+    <MaintenanceToolName>MaintenanceTool</MaintenanceToolName>
+    <InstallerApplicationIcon>cpm_exporter</InstallerApplicationIcon>
+    <InstallerWindowIcon>cpm_exporter.png</InstallerWindowIcon>
+    <WizardStyle>Modern</WizardStyle>
+    <AllowNonAsciiCharacters>true</AllowNonAsciiCharacters>
+    <AllowSpaceInPath>true</AllowSpaceInPath>
+    <ControlScript>controlscript.qs</ControlScript>
+</Installer>

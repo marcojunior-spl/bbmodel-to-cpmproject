@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package>
+    <DisplayName>CPM Exporter (GUI + Motor Node.js)</DisplayName>
+    <Description>Aplicativo desktop nativo (Qt 6) com motor standalone Node.js embutido para converter modelos Blockbench (.bbmodel) em projetos Custom Player Models (.cpmproject).</Description>
+    <Version>1.0.0</Version>
+    <ReleaseDate>2026-12-20</ReleaseDate>
+    <Default>true</Default>
+    <ForcedInstallation>true</ForcedInstallation>
+    <Licenses>
+        <License name="Licença MIT (CPM Exporter e Referências)" file="LICENSE.txt" />
+    </Licenses>
+    <UserInterfaces>
+        <UserInterface>desktopshortcutform.ui</UserInterface>
+    </UserInterfaces>
+    <Script>installscript.qs</Script>
+</Package>
