@@ -1,4 +1,4 @@
-"""Ponto de entrada da GUI desktop nativa (Qt 6 / PySide6)."""
+"""Ponto de entrada da GUI desktop nativa (PySide6 / Qt 6)."""
 
 from __future__ import annotations
 
