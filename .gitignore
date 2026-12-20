@@ -1,0 +1,29 @@
+# Node / Python caches e ambientes virtuais
+node_modules/
+gui/.venv/
+__pycache__/
+*.py[cod]
+
+# Test outputs & generated fixtures (recreated automatically by npm test)
+test/out/
+test/fixtures/
+
+# Generated raster icons (recreated automatically from gui/assets/cpm_exporter.svg)
+gui/assets/cpm_exporter.png
+gui/assets/cpm_exporter.ico
+
+# Artefatos intermediários e finais de empacotamento
+build/bin/
+build/dist-sea/
+build/pyinstaller-work/
+build/pyinstaller-work-win/
+build/AppDir/
+build/installer-staging/
+build/appimagetool*.AppImage
+dist/
+Qt/
+
+# Diretórios de payload e ícones copiados no Qt IFW
+installer/packages/*/data/
+installer/config/cpm_exporter.png
+installer/config/cpm_exporter.ico

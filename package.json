@@ -1,0 +1,24 @@
+{
+  "name": "bbmodel-to-cpmproject",
+  "version": "1.0.0",
+  "description": "Exportador standalone e leve em Node.js de .bbmodel (Blockbench) para .cpmproject (Custom Player Models)",
+  "main": "exportar.js",
+  "bin": {
+    "bb2cpm": "./exportar.js"
+  },
+  "scripts": {
+    "test": "node test/run_tests.js"
+  },
+  "keywords": [
+    "blockbench",
+    "bbmodel",
+    "cpm",
+    "cpmproject",
+    "custom-player-models",
+    "minecraft"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
